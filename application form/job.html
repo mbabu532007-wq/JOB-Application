@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e4ed8;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Contact Form</h2>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name">
+            <span class="error" id="nameError"></span>
+
+            <input type="email" id="email" placeholder="Your Email">
+            <span class="error" id="emailError"></span>
+
+            <input type="text" id="phone" placeholder="Your Phone Number">
+            <span class="error" id="phoneError"></span>
+
+            <textarea id="message" placeholder="Your Message"></textarea>
+            <span class="error" id="messageError"></span>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="success" id="successMsg"></div>
+    </div>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            // Get values
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            // Error elements
+            let nameError = document.getElementById("nameError");
+            let emailError = document.getElementById("emailError");
+            let phoneError = document.getElementById("phoneError");
+            let messageError = document.getElementById("messageError");
+            let successMsg = document.getElementById("successMsg");
+
+            // Clear errors
+            nameError.textContent = "";
+            emailError.textContent = "";
+            phoneError.textContent = "";
+            messageError.textContent = "";
+            successMsg.textContent = "";
+
+            let isValid = true;
+
+            // Name validation
+            if (name === "") {
+                nameError.textContent = "Name is required";
+                isValid = false;
+            }
+
+            // Email validation
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email === "") {
+                emailError.textContent = "Email is required";
+                isValid = false;
+            } else if (!email.match(emailPattern)) {
+                emailError.textContent = "Enter a valid email";
+                isValid = false;
+            }
+
+            // Phone validation
+            if (phone === "") {
+                phoneError.textContent = "Phone number is required";
+                isValid = false;
+            } else if (phone.length < 10) {
+                phoneError.textContent = "Enter a valid phone number";
+                isValid = false;
+            }
+
+            // Message validation
+            if (message === "") {
+                messageError.textContent = "Message is required";
+                isValid = false;
+            }
+
+            // Success
+            if (isValid) {
+                successMsg.textContent = "Form submitted successfully!";
+                document.getElementById("contactForm").reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
